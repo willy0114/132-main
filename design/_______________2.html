@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台股快訊 — 警示與推播設定</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="258d10b9180006dc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'accent-soft': '#FEF3C7',
+        'gain': '#991B1B',
+        'gain-soft': '#FEE2E2',
+        'loss': '#14532D',
+        'loss-soft': '#DCFCE7',
+        'light-primary': '#0F2942',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A3F63',
+        'light-on-primary-container': '#E0F2FE',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CBD5E1',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#92400E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F1F5F9',
+        'light-on-background': '#090E17',
+        'light-surface': '#F1F5F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E2E8F0',
+        'light-surface-container': '#CBD5E1',
+        'light-surface-container-high': '#94A3B8',
+        'light-surface-container-highest': '#64748B',
+        'light-on-surface': '#090E17',
+        'light-surface-variant': '#CBD5E1',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#475569',
+        'light-outline-variant': '#94A3B8',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A5F',
+        'dark-on-primary-container': '#E0F2FE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#334155',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-lowest': '#1E293B',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '36px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <!-- Top Header (Shell Parity) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">newspaper</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">台股快訊</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">即時個股新聞查詢</span>
+          </div>
+        </div>
+
+        <nav aria-label="主導覽列" class="flex items-center gap-gutter-lg">
+          <a href="../stock-news/StockNews.html#market-overview" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">今日大盤</a>
+          <a href="../stock-news/StockNews.html#search-heading" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">個股新聞</a>
+          <a href="../watchlist/Watchlist.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">自選股追蹤</a>
+          <a href="#alerts-heading" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">推播設定</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+            2026/12/02 收盤
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+      <!-- Page Title -->
+      <section aria-labelledby="alerts-heading" class="bg-light-surface-container-lowest rounded-lg p-gutter-xl border border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="alerts-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface">警示與推播設定</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            自訂每日大盤摘要時段與個股到價、重大新聞即時推播條件
+          </p>
+        </div>
+        <span id="active-rules-badge" class="px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">啟用中 3 項規則</span>
+      </section>
+
+      <!-- Global Digest Toggles -->
+      <section aria-labelledby="digest-heading" class="bg-light-surface-container-lowest rounded-lg p-gutter-xl border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+        <h2 id="digest-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">每日市場新聞推播</h2>
+
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/40">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">盤前焦點早報（08:30）</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">彙整美股收盤表現、台積電 ADR 溢價與今日重要法說會時程</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="切換盤前焦點早報" class="digest-switch w-12 h-7 rounded-full bg-light-primary p-1 transition-colors duration-state-change flex items-center justify-end shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/40">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">收盤大盤與法人總結（13:45）</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">每日收盤後推播加權指數漲跌、成交量與三大法人買賣超統計</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="切換收盤大盤總結" class="digest-switch w-12 h-7 rounded-full bg-light-primary p-1 transition-colors duration-state-change flex items-center justify-end shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-on-primary"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/40">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">重大法說會與財報快訊</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">自選股發布月營收、季報或召開法說會時立即推播通知</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="切換重大法說會快訊" class="digest-switch w-12 h-7 rounded-full bg-light-surface-container-high p-1 transition-colors duration-state-change flex items-center justify-start shrink-0">
+              <span class="w-5 h-5 rounded-full bg-light-surface-container-lowest"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stock Alert Rules -->
+      <section aria-labelledby="rules-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 id="rules-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">個股到價與新聞警示規則</h2>
+        </div>
+
+        <!-- Add Rule Form -->
+        <form id="add-rule-form" class="bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant/60 grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-end">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">選擇股票</span>
+            <select id="rule-stock-select" class="h-11 rounded border border-light-outline-variant bg-light-surface text-light-on-surface px-3 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              <option value="2330 台積電">2330 台積電</option>
+              <option value="2454 聯發科">2454 聯發科</option>
+              <option value="2317 鴻海">2317 鴻海</option>
+              <option value="2603 長榮">2603 長榮</option>
+              <option value="2881 富邦金">2881 富邦金</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">觸發條件</span>
+            <select id="rule-type-select" class="h-11 rounded border border-light-outline-variant bg-light-surface text-light-on-surface px-3 font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+              <option value="價格突破">價格突破</option>
+              <option value="價格跌破">價格跌破</option>
+              <option value="單日漲跌幅超過">單日漲跌幅超過</option>
+              <option value="重大新聞推播">重大新聞推播</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">設定數值 / 關鍵字</span>
+            <input id="rule-value-input" type="text" required placeholder="例如：1,080 元 或 3%" class="h-11 rounded border border-light-outline-variant bg-light-surface text-light-on-surface px-3 font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <button type="submit" class="h-11 px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">新增警示規則</button>
+        </form>
+
+        <!-- Rules List -->
+        <div id="rules-list" class="grid grid-cols-1 gap-gutter-md">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const RULES = [
+        { stock: '2330 台積電', type: '價格突破', value: '1,080.00 元', active: true },
+        { stock: '2454 聯發科', type: '單日漲跌幅超過', value: '3.0%', active: true },
+        { stock: '2317 鴻海', type: '重大新聞推播', value: 'AI 伺服器 / 月營收', active: true }
+      ];
+
+      function renderRules() {
+        const list = document.getElementById('rules-list');
+        list.innerHTML = '';
+        const activeCount = RULES.filter(function (r) { return r.active; }).length;
+        document.getElementById('active-rules-badge').textContent = '啟用中 ' + activeCount + ' 項規則';
+
+        RULES.forEach(function (rule, idx) {
+          const card = document.createElement('article');
+          card.className = 'bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-md';
+
+          card.innerHTML =
+            '<div class="flex items-center gap-gutter-md">' +
+              '<span class="px-3 py-1 rounded bg-light-surface-container-low text-light-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm"></span>' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md"></span>' +
+                '<span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-md">' +
+              '<button type="button" role="switch" aria-checked="' + (rule.active ? 'true' : 'false') + '" aria-label="切換規則狀態" class="rule-toggle w-12 h-7 rounded-full ' + (rule.active ? 'bg-light-primary justify-end' : 'bg-light-surface-container-high justify-start') + ' p-1 transition-colors duration-state-change flex items-center">' +
+                '<span class="w-5 h-5 rounded-full ' + (rule.active ? 'bg-light-on-primary' : 'bg-light-surface-container-lowest') + '"></span>' +
+              '</button>' +
+              '<button type="button" aria-label="刪除規則" class="rule-delete w-9 h-9 rounded-full text-light-outline hover:bg-light-surface-container hover:text-light-on-surface flex items-center justify-center">' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
+              '</button>' +
+            '</div>';
+
+          const spans = card.querySelectorAll('span');
+          spans[0].textContent = rule.stock;
+          spans[1].textContent = rule.type;
+          spans[2].textContent = '條件：' + rule.value;
+
+          card.querySelector('.rule-toggle').addEventListener('click', function () {
+            rule.active = !rule.active;
+            renderRules();
+          });
+
+          card.querySelector('.rule-delete').addEventListener('click', function () {
+            RULES.splice(idx, 1);
+            renderRules();
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.digest-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          const checked = sw.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          sw.setAttribute('aria-checked', next ? 'true' : 'false');
+          const knob = sw.querySelector('span');
+          if (next) {
+            sw.className = 'digest-switch w-12 h-7 rounded-full bg-light-primary p-1 transition-colors duration-state-change flex items-center justify-end shrink-0';
+            knob.className = 'w-5 h-5 rounded-full bg-light-on-primary';
+          } else {
+            sw.className = 'digest-switch w-12 h-7 rounded-full bg-light-surface-container-high p-1 transition-colors duration-state-change flex items-center justify-start shrink-0';
+            knob.className = 'w-5 h-5 rounded-full bg-light-surface-container-lowest';
+          }
+        });
+      });
+
+      document.getElementById('add-rule-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const stock = document.getElementById('rule-stock-select').value;
+        const type = document.getElementById('rule-type-select').value;
+        const val = document.getElementById('rule-value-input').value.trim();
+        if (!val) return;
+        RULES.unshift({ stock: stock, type: type, value: val, active: true });
+        document.getElementById('rule-value-input').value = '';
+        renderRules();
+      });
+
+      renderRules();
+    })();
+  </script>
+
+
+</body></html>

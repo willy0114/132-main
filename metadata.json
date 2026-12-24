@@ -1,0 +1,6 @@
+{
+  "name": "台股快訊",
+  "description": "即時個股新聞查詢、全球大盤走勢、自選股追蹤與警示推播設定",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

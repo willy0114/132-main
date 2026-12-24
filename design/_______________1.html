@@ -1,0 +1,973 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台股快訊 — 個股詳情與新聞</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="258d10b9180006dc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'accent-soft': '#FEF3C7',
+        'gain': '#991B1B',
+        'gain-soft': '#FEE2E2',
+        'loss': '#14532D',
+        'loss-soft': '#DCFCE7',
+        'light-primary': '#0F2942',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A3F63',
+        'light-on-primary-container': '#E0F2FE',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CBD5E1',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#92400E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#991B1B',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F1F5F9',
+        'light-on-background': '#090E17',
+        'light-surface': '#F1F5F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E2E8F0',
+        'light-surface-container': '#CBD5E1',
+        'light-surface-container-high': '#94A3B8',
+        'light-surface-container-highest': '#64748B',
+        'light-on-surface': '#090E17',
+        'light-surface-variant': '#CBD5E1',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#475569',
+        'light-outline-variant': '#94A3B8',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A5F',
+        'dark-on-primary-container': '#E0F2FE',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#334155',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-lowest': '#1E293B',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '36px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <!-- Top Header (Shell Parity) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">newspaper</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">台股快訊</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">即時個股新聞查詢</span>
+          </div>
+        </div>
+
+        <nav aria-label="主導覽列" class="flex items-center gap-gutter-lg">
+          <a href="../stock-news/StockNews.html#market-overview" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">今日大盤</a>
+          <a href="../stock-news/StockNews.html#search-heading" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">個股新聞</a>
+          <a href="../watchlist/Watchlist.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">自選股追蹤</a>
+          <a href="../alerts-settings/AlertsSettings.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">推播設定</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+            2026/12/02 收盤
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+      <!-- Contextual Back Navigation -->
+      <div class="flex items-center justify-between gap-gutter-md">
+        <a href="../watchlist/Watchlist.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span>返回自選股追蹤</span>
+        </a>
+        <span class="px-3 py-1 rounded-full bg-accent-soft text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">已收藏個股</span>
+      </div>
+
+      <!-- Stock Hero & Chart Card -->
+      <section aria-labelledby="stock-detail-heading" class="bg-light-surface-container-lowest rounded-lg p-gutter-xl border border-light-outline-variant/60 flex flex-col gap-gutter-lg">
+        <!-- Top Title + Price + Watchlist Toggle -->
+        <div class="flex flex-wrap items-start justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <div class="px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant/60">
+              <span id="detail-ticker" class="font-mono text-mono-lg text-light-primary tabular-nums" data-design-text-token="mono-lg">2330</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h1 id="stock-detail-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface">台積電</h1>
+                <span id="detail-sector" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">半導體業 · 上市</span>
+              </div>
+              <p id="detail-exchange" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">TWSE: 2330 · 2026/12/02 13:30 收盤</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <div class="flex items-baseline gap-gutter-md">
+              <span id="detail-price" class="font-mono text-mono-lg text-gain tabular-nums" data-design-text-token="mono-lg">1,055.00</span>
+              <span id="detail-change" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gain-soft text-gain font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                ▲ +15.00 (+1.44%)
+              </span>
+            </div>
+
+            <button id="detail-watchlist-btn" data-component-id="button-watchlist-active" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-accent-soft text-light-on-tertiary-container transition-colors duration-state-change">
+              <span id="detail-watchlist-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span id="detail-watchlist-label" class="font-label text-label-lg" data-design-text-token="label-lg">已加入自選</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Intraday Chart + Key Trading Metrics -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Chart Box -->
+          <div class="lg:col-span-2 bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/40 flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="走勢時間區間">
+                <button type="button" data-range="1d" class="range-tab px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">今日走勢</button>
+                <button type="button" data-range="5d" class="range-tab px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">近五日</button>
+                <button type="button" data-range="1m" class="range-tab px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">近一月</button>
+                <button type="button" data-range="3m" class="range-tab px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">近三月</button>
+              </div>
+              <span id="chart-range-note" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">移動游標可查價 · 昨收 1,040.00</span>
+            </div>
+
+            <div class="relative">
+              <svg id="stock-trend-svg" viewBox="0 0 640 170" class="w-full h-44 cursor-crosshair select-none touch-none" role="img" aria-label="互動式個股股價走勢圖">
+                <defs>
+                  <linearGradient id="stockAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#991B1B" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#991B1B" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="28" x2="640" y2="28" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.45"></line>
+                <line x1="0" y1="70" x2="640" y2="70" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.45"></line>
+                <line id="stock-prev-line" x1="0" y1="114" x2="640" y2="114" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 4"></line>
+                <g id="stock-volume-bars"></g>
+                <path id="stock-area-path" d="M 0 116 L 50 108 L 100 112 L 150 94 L 200 88 L 250 96 L 300 72 L 350 64 L 400 70 L 450 52 L 500 44 L 550 50 L 600 34 L 640 38 L 640 136 L 0 136 Z" fill="url(#stockAreaGrad)"></path>
+                <path id="stock-line-path" d="M 0 116 L 50 108 L 100 112 L 150 94 L 200 88 L 250 96 L 300 72 L 350 64 L 400 70 L 450 52 L 500 44 L 550 50 L 600 34 L 640 38" fill="none" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle id="stock-end-dot" cx="640" cy="38" r="4" fill="#991B1B"></circle>
+                <line id="stock-crosshair-x" x1="0" y1="0" x2="0" y2="165" stroke="#0F2942" stroke-width="1.2" stroke-dasharray="3 3" class="hidden"></line>
+                <line id="stock-crosshair-y" x1="0" y1="0" x2="640" y2="0" stroke="#0F2942" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.5" class="hidden"></line>
+                <circle id="stock-hover-dot" cx="0" cy="0" r="5.5" fill="#991B1B" stroke="#FFFFFF" stroke-width="2" class="hidden"></circle>
+              </svg>
+              <div id="stock-tooltip" class="hidden pointer-events-none absolute top-2 left-2 px-3 py-1.5 rounded bg-light-primary text-light-on-primary shadow-md font-mono text-mono-sm tabular-nums"></div>
+            </div>
+
+            <div id="chart-axis-labels" class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">09:00</span>
+              <span data-design-text-token="mono-sm">10:30</span>
+              <span data-design-text-token="mono-sm">12:00</span>
+              <span data-design-text-token="mono-sm">13:30</span>
+            </div>
+          </div>
+
+          <!-- Key Trading Metrics -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/40 flex flex-col justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">開盤價</span>
+              <span class="font-mono text-title-lg text-gain tabular-nums" data-design-text-token="title-lg">1,045.00</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/40 flex flex-col justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">成交張數</span>
+              <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">38,420</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/40 flex flex-col justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">今日最高</span>
+              <span class="font-mono text-title-lg text-gain tabular-nums" data-design-text-token="title-lg">1,060.00</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/40 flex flex-col justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">今日最低</span>
+              <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">1,040.00</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/40 flex flex-col justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本益比</span>
+              <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">24.8</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md border border-light-outline-variant/40 flex flex-col justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">現金殖利率</span>
+              <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">1.52%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Institutional Investors Snapshot -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant/40">
+          <div class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-light-surface-container-low">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">外資買賣超</span>
+            <span class="font-mono text-mono-sm text-gain tabular-nums" data-design-text-token="mono-sm">+6,420 張</span>
+          </div>
+          <div class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-light-surface-container-low">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">投信買賣超</span>
+            <span class="font-mono text-mono-sm text-gain tabular-nums" data-design-text-token="mono-sm">+840 張</span>
+          </div>
+          <div class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-light-surface-container-low">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">自營商買賣超</span>
+            <span class="font-mono text-mono-sm text-gain tabular-nums" data-design-text-token="mono-sm">+310 張</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stock News Feed -->
+      <section aria-labelledby="detail-news-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="detail-news-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">台積電 (2330) 相關即時新聞</h2>
+            <span id="detail-news-count" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4 則</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="新聞分類篩選">
+            <button type="button" data-news-filter="all" aria-pressed="true" class="detail-filter-chip px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">全部新聞</button>
+            <button type="button" data-news-filter="法說與財報" aria-pressed="false" class="detail-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">法說與財報</button>
+            <button type="button" data-news-filter="產業動態" aria-pressed="false" class="detail-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">產業動態</button>
+            <button type="button" data-news-filter="法人籌碼" aria-pressed="false" class="detail-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">法人籌碼</button>
+          </div>
+        </div>
+
+        <div id="detail-news-list" class="grid grid-cols-1 gap-gutter-md items-stretch">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Stock Community Discussion (股友討論區) -->
+      <section aria-labelledby="discussion-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="discussion-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">股友討論區</h2>
+            <span id="discussion-count-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3 則</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="討論觀點篩選">
+            <button type="button" data-stance-filter="all" aria-pressed="true" class="stance-filter-chip px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">全部留言</button>
+            <button type="button" data-stance-filter="看多" aria-pressed="false" class="stance-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">看多</button>
+            <button type="button" data-stance-filter="觀望" aria-pressed="false" class="stance-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">觀望</button>
+            <button type="button" data-stance-filter="看空" aria-pressed="false" class="stance-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">看空</button>
+          </div>
+        </div>
+
+        <!-- Comment Composer -->
+        <form id="discussion-form" class="bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">發表你的看法</span>
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="選擇多空觀點">
+              <button type="button" data-post-stance="看多" class="post-stance-btn px-3 py-1 rounded-full bg-gain-soft text-gain ring-1 ring-light-primary font-label text-label-sm transition-colors duration-state-change">看多</button>
+              <button type="button" data-post-stance="觀望" class="post-stance-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">觀望</button>
+              <button type="button" data-post-stance="看空" class="post-stance-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change">看空</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap items-stretch gap-gutter-md">
+            <label for="discussion-input" class="sr-only">輸入討論內容</label>
+            <input id="discussion-input" type="text" placeholder="分享你對台積電 (2330) 走勢或新聞的看法..." class="flex-1 min-w-[240px] h-11 px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change">
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs h-11 px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">發布留言</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Comments List -->
+        <div id="discussion-list" class="grid grid-cols-1 gap-gutter-md items-stretch">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- News Reader Modal -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-light-surface-container-lowest rounded-lg p-gutter-xl border border-light-outline-variant flex flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="modal-category" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm">產業動態</span>
+            <span id="modal-meta" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">經濟日報 · 今天 14:15</span>
+          </div>
+          <h2 id="article-modal-title" class="font-headline text-headline-md text-light-on-surface text-balance">新聞標題</h2>
+        </div>
+        <button id="close-article-modal" type="button" aria-label="關閉新聞視窗" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <figure id="modal-figure" class="flex flex-col gap-gutter-xs">
+        <img id="modal-image" src="https://lh3.googleusercontent.com/aida/ALJJyrD8E9ksXm9E2JoUPHeXVX_3ZYxwX6sOo2uSOHfdJXGdSgeSaB4Jfak8fbFWtubqU14uaEE-rGObA_feM3a4S6aFx2BUDufqo-xDn71un0gbTMScINku9vXyuih5MOqU8RFT5D4KxknXqMsBxS1G_OuPVghcYLJ57DDWg9qtljwxPY-WS7FH3Net0izuHQMRJK0d_roLQxONZhPT2BxSCshWSE1-XDtCiDi0rQIftRtXGbSv9kGO8Tyi83GkvaVU6g" alt="新聞附圖" class="w-full aspect-video object-cover rounded-md border border-light-outline-variant/40" data-stitch-original-src="b9fe7ca6273d7a7a===../../images/news_semiconductor_fab.jpg">
+        <figcaption id="modal-image-caption" class="font-label text-label-sm text-light-on-surface-variant"></figcaption>
+      </figure>
+      <div id="modal-body" class="flex flex-col gap-gutter-md font-body text-body-lg text-light-on-surface text-pretty leading-relaxed"></div>
+      <footer class="flex items-center justify-end pt-gutter-sm border-t border-light-outline-variant/40">
+        <button id="close-article-footer" type="button" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">關閉閱讀</button>
+      </footer>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="51605b1964331330===../../images/news_global_finance.jpg|||c096c7217610eb51===../../images/news_ai_datacenter.jpg|||b9fe7ca6273d7a7a===../../images/news_semiconductor_fab.jpg">
+    (function () {
+      const NEWS_ITEMS = [
+        {
+          title: '台積電 2 奈米試產良率優於預期，北美 AI 大客戶訂單能見度看至 2027 年',
+          source: '經濟日報',
+          time: '今天 14:15',
+          category: '產業動態',
+          summary: '供應鏈消息指出，台積電新竹寶山廠 2 奈米試產進度順利，良率表現超前原定目標，明年下半年將如期進入量產階段，吸引多家高效能運算與手機晶片大廠提前鎖定產能。'
+        },
+        {
+          title: '外資連三日買超台積電逾 1.8 萬張，目標價上看 1,250 元',
+          source: '工商時報',
+          time: '今天 11:40',
+          category: '法人籌碼',
+          summary: '受惠先進製程漲價效應與 CoWoS 產能倍增計畫，三大法人今日合計買超台積電，美系外資最新報告重申「加碼」評等，看好明年毛利率維持高檔水準。'
+        },
+        {
+          title: '台積電亞利桑那二廠設備進機啟動，明年資本支出估維持高檔',
+          source: '鉅亨網',
+          time: '昨天 17:30',
+          category: '法說與財報',
+          summary: '隨美國新廠第一期工程穩步推進，二廠潔淨室與關鍵機台陸續到位，法人預估明年資本支出將聚焦 2 奈米與先進封裝擴充。'
+        },
+        {
+          title: 'CoWoS 先進封裝產能供不應求，台積電攜手設備廠加速擴線',
+          source: '中央社',
+          time: '昨天 09:20',
+          category: '產業動態',
+          summary: 'AI 伺服器需求強勁帶動先進封裝產能持續吃緊，台積電透過嘉義與中科新廠同步擴產，預期明年總產能將再翻倍。'
+        }
+      ];
+
+      const RANGES = {
+        '1d': {
+          note: '昨收 1,040.00 · 均價 1,051.50',
+          line: 'M 0 116 L 50 108 L 100 112 L 150 94 L 200 88 L 250 96 L 300 72 L 350 64 L 400 70 L 450 52 L 500 44 L 550 50 L 600 34 L 640 38',
+          endY: 38,
+          labels: ['09:00', '10:30', '12:00', '13:30']
+        },
+        '5d': {
+          note: '五日漲幅 +3.94% · 區間 1,015.00–1,060.00',
+          line: 'M 0 124 L 80 114 L 160 118 L 240 96 L 320 84 L 400 88 L 480 62 L 560 48 L 640 34',
+          endY: 34,
+          labels: ['11/26', '11/28', '11/30', '12/02']
+        },
+        '1m': {
+          note: '月漲幅 +6.56% · 區間 985.00–1,060.00',
+          line: 'M 0 132 L 80 122 L 160 106 L 240 112 L 320 92 L 400 78 L 480 68 L 560 52 L 640 32',
+          endY: 32,
+          labels: ['11/04', '11/14', '11/24', '12/02']
+        }
+      };
+
+      let activeFilter = 'all';
+      let isWatched = true;
+
+      function getNewsImageMeta(item) {
+        if (item.image) return { src: item.image, caption: item.caption || '圖說：相關產業與市場現場實景（資料照）' };
+        if (item.category === '法人籌碼') {
+          return { src: 'https://lh3.googleusercontent.com/aida/ALJJyrATm7Bsl1TorAgjBlMPr6PxMndtnd7u2EzLlBnskb-C23rphghuBnNQp9S3u9d58nvSe9pNbBnYFhGN5u00squQd_7AAnujcm8RKe46fz-gEtsYISmx3Z5NTtydkk25Tv-FTXZCdaTPBApzN8VWPB6TXZ4mJ3WMVX6ZEDrDkFvL1jdVhht6BZCcSJhccYrlF0HagABjybBZoSvgAFf85DOu5rAYA-r425ICSZEewos-ymtFPjUOQHSoexghvMQ', caption: '圖說：全球金融市場交易與法人資金動向（資料照）' };
+        }
+        if (item.category === '法說與財報') {
+          return { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCnV4p2YnS2EOJ5nPtAQDadcKQi8WUHh61hXljovMgZdIZq4ibnksdW4mVtiFPvvVQennNJkSEHSJaNMx25-62vAPuceOZJ1u97LQicDxEtxHaiRJx6BwYvRF-MF16kIjWLRYnu4ZKtz44y-cwPYatGORbngARjAGkRQpjsJ2WhXYictE5yKyAzg7TRKghujbD2g26jgFvsScbt6N2zxIkEzAwq0lz4VE-uBFeczLiM_4a2jqt3WWTeSlOK', caption: '圖說：企業雲端與 AI 資料中心基礎建設布局（資料照）' };
+        }
+        return { src: 'https://lh3.googleusercontent.com/aida/ALJJyrD8E9ksXm9E2JoUPHeXVX_3ZYxwX6sOo2uSOHfdJXGdSgeSaB4Jfak8fbFWtubqU14uaEE-rGObA_feM3a4S6aFx2BUDufqo-xDn71un0gbTMScINku9vXyuih5MOqU8RFT5D4KxknXqMsBxS1G_OuPVghcYLJ57DDWg9qtljwxPY-WS7FH3Net0izuHQMRJK0d_roLQxONZhPT2BxSCshWSE1-XDtCiDi0rQIftRtXGbSv9kGO8Tyi83GkvaVU6g', caption: '圖說：先進製程與科技供應鏈產線實景（資料照）' };
+      }
+
+      function buildFullParagraphs(item) {
+        if (Array.isArray(item.fullBody) && item.fullBody.length > 0) return item.fullBody;
+        return [
+          item.summary,
+          '法人機構進一步分析，2330 台積電近期受惠於先進製程產能利用率維持高檔與 AI 加速器需求強勁，在 ' + item.category + ' 面向展現出優於同業的營運韌性，市場普遍預期下一季營收與毛利率表現將維持正向成長軌道。',
+          '觀察盤面交易節奏與籌碼結構，短線資金在重要均線附近承接意願明確，後續建議投資人持續追蹤月營收數據、法說會資本支出指引以及北美雲端大廠資本支出動態，作為中長線布局的參考依據。'
+        ];
+      }
+
+      function renderNews() {
+        const list = document.getElementById('detail-news-list');
+        list.innerHTML = '';
+        const filtered = activeFilter === 'all'
+          ? NEWS_ITEMS
+          : NEWS_ITEMS.filter(function (n) { return n.category === activeFilter; });
+
+        document.getElementById('detail-news-count').textContent = filtered.length + ' 則';
+
+        filtered.forEach(function (item) {
+          const imgMeta = getNewsImageMeta(item);
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-elevated');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'elevated');
+          card.className = 'h-full bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant/60 hover:border-light-primary/50 transition-colors duration-state-change flex flex-col justify-between gap-gutter-md cursor-pointer';
+
+          card.innerHTML =
+            '<div class="flex flex-col sm:flex-row gap-gutter-md items-start">' +
+              '<div class="flex-1 flex flex-col gap-gutter-sm min-w-0">' +
+                '<header class="flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm"></span>' +
+                  '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></span>' +
+                '</header>' +
+                '<h3 class="font-title text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg"></h3>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant text-pretty line-clamp-2" data-design-text-token="body-md"></p>' +
+              '</div>' +
+              '<img src="' + imgMeta.src + '" alt="" class="w-full sm:w-44 h-36 sm:h-28 object-cover rounded border border-light-outline-variant/40 shrink-0">' +
+            '</div>' +
+            '<footer class="flex items-center justify-end pt-gutter-xs border-t border-light-outline-variant/30">' +
+              '<span class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary" data-design-text-token="label-sm">閱讀全文 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></span>' +
+            '</footer>';
+
+          const spans = card.querySelectorAll('span');
+          spans[0].textContent = item.category;
+          spans[1].textContent = item.source + ' · ' + item.time;
+          card.querySelector('h3').textContent = item.title;
+          card.querySelector('p').textContent = item.summary;
+          card.querySelector('img').alt = item.title;
+
+          card.addEventListener('click', function () {
+            document.getElementById('modal-category').textContent = '2330 台積電 · ' + item.category;
+            document.getElementById('modal-meta').textContent = item.source + ' · ' + item.time;
+            document.getElementById('article-modal-title').textContent = item.title;
+            const modalImg = document.getElementById('modal-image');
+            modalImg.src = imgMeta.src;
+            modalImg.alt = item.title;
+            document.getElementById('modal-image-caption').textContent = imgMeta.caption;
+            const bodyEl = document.getElementById('modal-body');
+            bodyEl.innerHTML = '';
+            buildFullParagraphs(item).forEach(function (paraText) {
+              const p = document.createElement('p');
+              p.textContent = paraText;
+              bodyEl.appendChild(p);
+            });
+            document.getElementById('article-modal').classList.remove('hidden');
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      let activeStockRange = '1d';
+      let stockChartCoords = [];
+      let stockBasePrice = 1055;
+      let stockPrevClose = 1040;
+      let stockIsUp = true;
+
+      function parseNumericPrice(str) {
+        const cleaned = String(str || '').replace(/[^0-9.]/g, '');
+        const num = parseFloat(cleaned);
+        return isNaN(num) || num <= 0 ? 1055 : num;
+      }
+
+      function buildStockSeries(rangeKey) {
+        const end = stockBasePrice;
+        const prev = stockPrevClose;
+        const up = stockIsUp;
+        if (rangeKey === '1d') {
+          const factors = up
+            ? [-0.012, -0.008, -0.010, -0.004, -0.001, -0.005, 0.003, 0.006, 0.004, 0.010, 0.013, 0.009, 0.014, 0.016, 0.0]
+            : [0.009, 0.006, 0.004, 0.001, -0.003, -0.001, -0.007, -0.010, -0.008, -0.013, -0.016, -0.012, -0.017, -0.019, 0.0];
+          const times = ['09:00', '09:20', '09:40', '10:00', '10:20', '10:40', '11:00', '11:20', '11:40', '12:00', '12:20', '12:40', '13:00', '13:15', '13:30'];
+          const vols = [2450, 1980, 1760, 2200, 2600, 1850, 2100, 2350, 1680, 1950, 2300, 2050, 2900, 3400, 4100];
+          return {
+            labels: ['09:00', '10:30', '12:00', '13:30'],
+            refVal: prev,
+            points: times.map(function (t, i) {
+              return { t: t, v: i === times.length - 1 ? end : end * (1 + factors[i]), vol: vols[i] };
+            })
+          };
+        }
+        if (rangeKey === '5d') {
+          const factors = up ? [-0.036, -0.025, -0.030, -0.016, -0.011, -0.005, 0] : [0.028, 0.021, 0.016, 0.011, 0.006, 0.002, 0];
+          const times = ['11/26', '11/27', '11/28', '11/29', '11/30', '12/01', '12/02'];
+          const vols = [32100, 34500, 31800, 36200, 35400, 37100, 38420];
+          return {
+            labels: ['11/26', '11/28', '11/30', '12/02'],
+            refVal: end * (1 + factors[0]),
+            points: times.map(function (t, i) {
+              return { t: t, v: end * (1 + factors[i]), vol: vols[i] };
+            })
+          };
+        }
+        if (rangeKey === '1m') {
+          const factors = up ? [-0.068, -0.052, -0.039, -0.045, -0.024, -0.014, -0.006, 0] : [0.054, 0.042, 0.031, 0.036, 0.020, 0.012, 0.005, 0];
+          const times = ['11/04', '11/08', '11/12', '11/16', '11/20', '11/24', '11/28', '12/02'];
+          const vols = [31000, 33200, 34900, 31800, 35800, 36900, 35400, 38420];
+          return {
+            labels: ['11/04', '11/14', '11/24', '12/02'],
+            refVal: end * (1 + factors[0]),
+            points: times.map(function (t, i) {
+              return { t: t, v: end * (1 + factors[i]), vol: vols[i] };
+            })
+          };
+        }
+        const factors3m = up ? [-0.14, -0.11, -0.125, -0.08, -0.055, -0.07, -0.035, -0.015, 0] : [0.11, 0.085, 0.095, 0.06, 0.04, 0.05, 0.025, 0.01, 0];
+        const times3m = ['09/05', '09/18', '10/02', '10/15', '10/28', '11/08', '11/18', '11/26', '12/02'];
+        const vols3m = [29000, 31200, 33500, 34100, 36500, 32800, 35900, 37200, 38420];
+        return {
+          labels: ['09/05', '10/02', '11/08', '12/02'],
+          refVal: end * (1 + factors3m[0]),
+          points: times3m.map(function (t, i) {
+            return { t: t, v: end * (1 + factors3m[i]), vol: vols3m[i] };
+          })
+        };
+      }
+
+      function renderStockChart() {
+        const cfg = buildStockSeries(activeStockRange);
+        const pts = cfg.points;
+        const strokeHex = stockIsUp ? '#991B1B' : '#14532D';
+
+        const vals = pts.map(function (p) { return p.v; });
+        vals.push(cfg.refVal);
+        const minV = Math.min.apply(null, vals);
+        const maxV = Math.max.apply(null, vals);
+        const pad = Math.max((maxV - minV) * 0.14, 0.5);
+        const yMin = minV - pad;
+        const yMax = maxV + pad;
+        const mapY = function (val) {
+          return 126 - ((val - yMin) / (yMax - yMin)) * 106;
+        };
+
+        const prevY = mapY(cfg.refVal);
+        document.getElementById('stock-prev-line').setAttribute('y1', prevY.toFixed(1));
+        document.getElementById('stock-prev-line').setAttribute('y2', prevY.toFixed(1));
+
+        stockChartCoords = pts.map(function (p, i) {
+          const x = pts.length === 1 ? 320 : (i / (pts.length - 1)) * 640;
+          const y = mapY(p.v);
+          return { x: x, y: y, t: p.t, v: p.v, vol: p.vol, ref: cfg.refVal };
+        });
+
+        const lineD = stockChartCoords.map(function (c, i) {
+          return (i === 0 ? 'M ' : ' L ') + c.x.toFixed(1) + ' ' + c.y.toFixed(1);
+        }).join('');
+        document.getElementById('stock-line-path').setAttribute('d', lineD);
+        document.getElementById('stock-line-path').setAttribute('stroke', strokeHex);
+        document.getElementById('stock-area-path').setAttribute('d', lineD + ' L 640 136 L 0 136 Z');
+        document.querySelectorAll('#stockAreaGrad stop').forEach(function (stop) {
+          stop.setAttribute('stop-color', strokeHex);
+        });
+        const lastCoord = stockChartCoords[stockChartCoords.length - 1];
+        document.getElementById('stock-end-dot').setAttribute('cx', lastCoord.x.toFixed(1));
+        document.getElementById('stock-end-dot').setAttribute('cy', lastCoord.y.toFixed(1));
+        document.getElementById('stock-end-dot').setAttribute('fill', strokeHex);
+        document.getElementById('stock-hover-dot').setAttribute('fill', strokeHex);
+
+        const maxVol = Math.max.apply(null, pts.map(function (p) { return p.vol; })) || 1;
+        const volGroup = document.getElementById('stock-volume-bars');
+        volGroup.innerHTML = '';
+        const barW = Math.max(8, Math.min(22, 420 / pts.length));
+        stockChartCoords.forEach(function (c) {
+          const h = Math.max(4, (c.vol / maxVol) * 24);
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', Math.max(0, Math.min(640 - barW, c.x - barW / 2)).toFixed(1));
+          rect.setAttribute('y', (166 - h).toFixed(1));
+          rect.setAttribute('width', barW.toFixed(1));
+          rect.setAttribute('height', h.toFixed(1));
+          rect.setAttribute('rx', '1.5');
+          rect.setAttribute('fill', strokeHex);
+          rect.setAttribute('fill-opacity', '0.28');
+          volGroup.appendChild(rect);
+        });
+
+        const axisSpans = document.querySelectorAll('#chart-axis-labels span');
+        cfg.labels.forEach(function (lbl, i) {
+          if (axisSpans[i]) axisSpans[i].textContent = lbl;
+        });
+
+        document.getElementById('chart-range-note').textContent = '移動游標可查價 · 參考基準 ' + cfg.refVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      const stockSvg = document.getElementById('stock-trend-svg');
+      const stockCrossX = document.getElementById('stock-crosshair-x');
+      const stockCrossY = document.getElementById('stock-crosshair-y');
+      const stockHoverDot = document.getElementById('stock-hover-dot');
+      const stockTooltip = document.getElementById('stock-tooltip');
+
+      function updateStockCrosshair(clientX) {
+        if (!stockChartCoords.length) return;
+        const rect = stockSvg.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * 640;
+        let nearest = stockChartCoords[0];
+        let minDist = Infinity;
+        stockChartCoords.forEach(function (c) {
+          const d = Math.abs(c.x - relX);
+          if (d < minDist) {
+            minDist = d;
+            nearest = c;
+          }
+        });
+        const diff = nearest.v - nearest.ref;
+        const pct = (diff / nearest.ref) * 100;
+        const sign = diff >= 0 ? '+' : '';
+        const valStr = nearest.v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        stockCrossX.setAttribute('x1', nearest.x.toFixed(1));
+        stockCrossX.setAttribute('x2', nearest.x.toFixed(1));
+        stockCrossY.setAttribute('y1', nearest.y.toFixed(1));
+        stockCrossY.setAttribute('y2', nearest.y.toFixed(1));
+        stockHoverDot.setAttribute('cx', nearest.x.toFixed(1));
+        stockHoverDot.setAttribute('cy', nearest.y.toFixed(1));
+        stockCrossX.classList.remove('hidden');
+        stockCrossY.classList.remove('hidden');
+        stockHoverDot.classList.remove('hidden');
+
+        stockTooltip.textContent = nearest.t + '  ' + valStr + ' (' + sign + pct.toFixed(2) + '%)';
+        stockTooltip.classList.remove('hidden');
+        document.getElementById('chart-range-note').textContent =
+          nearest.t + ' · 價格 ' + valStr + ' (' + sign + diff.toFixed(2) + ' / ' + sign + pct.toFixed(2) + '%) · 量 ' + nearest.vol.toLocaleString('en-US');
+      }
+
+      function hideStockCrosshair() {
+        stockCrossX.classList.add('hidden');
+        stockCrossY.classList.add('hidden');
+        stockHoverDot.classList.add('hidden');
+        stockTooltip.classList.add('hidden');
+        if (stockChartCoords.length) {
+          const ref = stockChartCoords[0].ref;
+          document.getElementById('chart-range-note').textContent = '移動游標可查價 · 參考基準 ' + ref.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+      }
+
+      stockSvg.addEventListener('pointermove', function (e) { updateStockCrosshair(e.clientX); });
+      stockSvg.addEventListener('pointerdown', function (e) { updateStockCrosshair(e.clientX); });
+      stockSvg.addEventListener('pointerleave', hideStockCrosshair);
+
+      document.querySelectorAll('.range-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeStockRange = tab.getAttribute('data-range');
+          document.querySelectorAll('.range-tab').forEach(function (t) {
+            const active = t === tab;
+            t.className = active
+              ? 'range-tab px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'range-tab px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change';
+          });
+          renderStockChart();
+        });
+      });
+
+      document.querySelectorAll('.detail-filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-news-filter');
+          document.querySelectorAll('.detail-filter-chip').forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'detail-filter-chip px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'detail-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change';
+          });
+          renderNews();
+        });
+      });
+
+      document.getElementById('detail-watchlist-btn').addEventListener('click', function () {
+        isWatched = !isWatched;
+        const btn = document.getElementById('detail-watchlist-btn');
+        const icon = document.getElementById('detail-watchlist-icon');
+        const label = document.getElementById('detail-watchlist-label');
+        if (isWatched) {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          label.textContent = '已加入自選';
+          btn.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-accent-soft text-light-on-tertiary-container transition-colors duration-state-change';
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          label.textContent = '加入自選';
+          btn.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container transition-colors duration-state-change';
+        }
+      });
+
+      const closeModal = function () {
+        document.getElementById('article-modal').classList.add('hidden');
+      };
+      document.getElementById('close-article-modal').addEventListener('click', closeModal);
+      document.getElementById('close-article-footer').addEventListener('click', closeModal);
+
+      const COMMENTS = [
+        {
+          author: '新竹工程師阿哲',
+          time: '14:22',
+          stance: '看多',
+          text: '寶山 2 奈米試產良率超前是很大的利多，外資連續三天回補，長線繼續抱著不急著賣。',
+          likes: 24,
+          liked: false
+        },
+        {
+          author: '價值投資筆記',
+          time: '13:45',
+          stance: '看多',
+          text: '目前本益比約 24 倍出頭，搭配明年 CoWoS 產能翻倍，逢回五日線反而是不錯的觀察點。',
+          likes: 15,
+          liked: false
+        },
+        {
+          author: '短線觀察員',
+          time: '11:18',
+          stance: '觀望',
+          text: '短線漲到 1,055 附近量能有稍微放大，等明天開盤看美股費半表現再決定是否加碼。',
+          likes: 8,
+          liked: false
+        }
+      ];
+
+      let activeStanceFilter = 'all';
+      let selectedPostStance = '看多';
+
+      function stanceBadgeClass(stance) {
+        if (stance === '看多') return 'bg-gain-soft text-gain';
+        if (stance === '看空') return 'bg-loss-soft text-loss';
+        return 'bg-light-surface-container-low text-light-on-surface-variant';
+      }
+
+      function renderDiscussion() {
+        const list = document.getElementById('discussion-list');
+        list.innerHTML = '';
+        const filtered = activeStanceFilter === 'all'
+          ? COMMENTS
+          : COMMENTS.filter(function (c) { return c.stance === activeStanceFilter; });
+
+        document.getElementById('discussion-count-badge').textContent = filtered.length + ' 則';
+
+        filtered.forEach(function (c) {
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-elevated');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'elevated');
+          card.className = 'bg-light-surface-container-lowest rounded-md p-gutter-lg border border-light-outline-variant/60 flex flex-col gap-gutter-sm';
+
+          card.innerHTML =
+            '<header class="flex items-center justify-between gap-gutter-sm">' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md"></span>' +
+                '<span class="px-2.5 py-0.5 rounded-full ' + stanceBadgeClass(c.stance) + ' font-label text-label-sm" data-design-text-token="label-sm"></span>' +
+              '</div>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></span>' +
+            '</header>' +
+            '<p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md"></p>' +
+            '<footer class="flex items-center justify-end pt-gutter-xs">' +
+              '<button type="button" class="like-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full ' + (c.liked ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container') + ' font-mono text-mono-sm tabular-nums transition-colors duration-state-change">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>' +
+                '<span data-design-text-token="mono-sm"></span>' +
+              '</button>' +
+            '</footer>';
+
+          const spans = card.querySelectorAll('span');
+          spans[0].textContent = c.author;
+          spans[1].textContent = c.stance;
+          spans[2].textContent = '今天 ' + c.time;
+          card.querySelector('p').textContent = c.text;
+          spans[4].textContent = String(c.likes);
+
+          card.querySelector('.like-btn').addEventListener('click', function () {
+            c.liked = !c.liked;
+            c.likes += c.liked ? 1 : -1;
+            renderDiscussion();
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.stance-filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeStanceFilter = chip.getAttribute('data-stance-filter');
+          document.querySelectorAll('.stance-filter-chip').forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'stance-filter-chip px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'stance-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change';
+          });
+          renderDiscussion();
+        });
+      });
+
+      document.querySelectorAll('.post-stance-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedPostStance = btn.getAttribute('data-post-stance');
+          document.querySelectorAll('.post-stance-btn').forEach(function (b) {
+            const st = b.getAttribute('data-post-stance');
+            if (b === btn) {
+              b.className = 'post-stance-btn px-3 py-1 rounded-full ' + stanceBadgeClass(st) + ' ring-1 ring-light-primary font-label text-label-sm transition-colors duration-state-change';
+            } else {
+              b.className = 'post-stance-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change';
+            }
+          });
+        });
+      });
+
+      document.getElementById('discussion-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('discussion-input');
+        const text = input.value.trim();
+        if (!text) {
+          input.focus();
+          return;
+        }
+        COMMENTS.unshift({
+          author: '我的觀點',
+          time: '剛剛',
+          stance: selectedPostStance,
+          text: text,
+          likes: 0,
+          liked: false
+        });
+        try {
+          localStorage.setItem('twstock_comments_' + currentTicker, JSON.stringify(COMMENTS));
+        } catch (err) {}
+        input.value = '';
+        activeStanceFilter = 'all';
+        document.querySelectorAll('.stance-filter-chip').forEach(function (c) {
+          const active = c.getAttribute('data-stance-filter') === 'all';
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          c.className = active
+            ? 'stance-filter-chip px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'stance-filter-chip px-gutter-md py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change';
+        });
+        renderDiscussion();
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const currentTicker = params.get('ticker') || '2330';
+      const currentName = params.get('name') || '台積電';
+      const currentSector = params.get('sector') || '半導體業 · 上市';
+      const currentPrice = params.get('price') || '1,055.00';
+      const currentChange = params.get('change') || '▲ +15.00 (+1.44%)';
+      const currentIsUp = params.has('isUp') ? params.get('isUp') !== '0' : true;
+
+      if (params.has('ticker')) {
+        document.title = '台股快訊 — ' + currentTicker + ' ' + currentName;
+        document.getElementById('detail-ticker').textContent = currentTicker;
+        document.getElementById('stock-detail-heading').textContent = currentName;
+        document.getElementById('detail-sector').textContent = currentSector;
+        document.getElementById('detail-exchange').textContent = currentTicker + ' · 2026/12/02 收盤參考';
+        const priceEl = document.getElementById('detail-price');
+        const changeEl = document.getElementById('detail-change');
+        priceEl.textContent = currentPrice;
+        changeEl.textContent = currentChange;
+        priceEl.className = 'font-mono text-mono-lg ' + (currentIsUp ? 'text-gain' : 'text-loss') + ' tabular-nums';
+        changeEl.className = 'inline-flex items-center gap-1 px-3 py-1 rounded-full ' + (currentIsUp ? 'bg-gain-soft text-gain' : 'bg-loss-soft text-loss') + ' font-mono text-mono-sm tabular-nums';
+        document.getElementById('detail-news-heading').textContent = currentName + ' (' + currentTicker + ') 相關即時新聞';
+        document.getElementById('discussion-input').placeholder = '分享你對 ' + currentName + ' (' + currentTicker + ') 走勢或新聞的看法...';
+
+        stockBasePrice = parseNumericPrice(currentPrice);
+        stockIsUp = currentIsUp;
+        stockPrevClose = stockIsUp ? stockBasePrice * 0.986 : stockBasePrice * 1.012;
+
+        if (currentTicker !== '2330') {
+          NEWS_ITEMS.length = 0;
+          NEWS_ITEMS.push(
+            {
+              title: currentName + ' (' + currentTicker + ') 營運動能穩健，法人看好本季財報與毛利率表現',
+              source: '鉅亨網',
+              time: '今天 14:10',
+              category: '法說與財報',
+              summary: '市場關注 ' + currentTicker + ' ' + currentName + ' 最新財測與訂單能見度，法人報告指出受惠核心業務需求升溫，本季獲利動能維持穩健。'
+            },
+            {
+              title: '國際機構資金近期布局 ' + currentName + '，成交量溫和放大引發市場關注',
+              source: '經濟日報',
+              time: '今天 11:25',
+              category: '法人籌碼',
+              summary: '隨全球主要股市交投熱絡，' + currentTicker + ' ' + currentName + ' 買盤承接力道穩健，近五個交易日呈現偏多配置。'
+            },
+            {
+              title: currentName + ' 深化全球供應鏈與技術研發，明年營運展望維持正向',
+              source: '工商時報',
+              time: '昨天 16:40',
+              category: '產業動態',
+              summary: '針對明年產業景氣循環與新品周期，' + currentName + ' 管理層表示將持續優化產品組合並擴大高毛利市場版圖。'
+            }
+          );
+        }
+      }
+
+      renderStockChart();
+      renderNews();
+      renderDiscussion();
+    })();
+  </script>
+
+
+</body></html>
